@@ -1,0 +1,45 @@
+{
+  "realm": "twincore",
+  "enabled": true,
+  "displayName": "IA TwinCore",
+  "registrationAllowed": false,
+  "roles": {
+    "realm": [
+      { "name": "platform-admin", "description": "Full platform control across tenants" },
+      { "name": "tenant-admin", "description": "Administers one tenant" },
+      { "name": "workspace-admin", "description": "Administers a workspace" },
+      { "name": "engineer", "description": "Models twins, wires connectors" },
+      { "name": "operator", "description": "Dashboards, alerts, replay" },
+      { "name": "analyst", "description": "Scenarios and assumptions" },
+      { "name": "auditor", "description": "Read-only + audit access" },
+      { "name": "viewer", "description": "Read-only dashboards and maps" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "twincore-console",
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "redirectUris": ["http://localhost:4400/*", "http://localhost:5173/*"],
+      "webOrigins": ["+"],
+      "attributes": { "pkce.code.challenge.method": "S256" }
+    },
+    {
+      "clientId": "twincore-machine",
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "serviceAccountsEnabled": true,
+      "standardFlowEnabled": false,
+      "secret": "demo-profile-rotate-in-deployment"
+    }
+  ],
+  "users": [
+    { "username": "priya.operator", "enabled": true, "firstName": "Priya", "lastName": "Operator", "credentials": [{ "type": "password", "value": "demo-only", "temporary": true }], "realmRoles": ["operator"] },
+    { "username": "ravi.engineer", "enabled": true, "firstName": "Ravi", "lastName": "Engineer", "credentials": [{ "type": "password", "value": "demo-only", "temporary": true }], "realmRoles": ["engineer"] },
+    { "username": "arjun.analyst", "enabled": true, "firstName": "Arjun", "lastName": "Analyst", "credentials": [{ "type": "password", "value": "demo-only", "temporary": true }], "realmRoles": ["analyst"] },
+    { "username": "nisha.auditor", "enabled": true, "firstName": "Nisha", "lastName": "Auditor", "credentials": [{ "type": "password", "value": "demo-only", "temporary": true }], "realmRoles": ["auditor"] },
+    { "username": "asha.platform", "enabled": true, "firstName": "Asha", "lastName": "Platform", "credentials": [{ "type": "password", "value": "demo-only", "temporary": true }], "realmRoles": ["platform-admin"] }
+  ],
+  "attributes": { "tenantClaimNote": "demo profile: single realm + tenant claim; scale profile: realm-per-tenant (§4.2)" }
+}

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+*.log
+.env
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+venv/
+coverage/
+.vite/
+data/runtime/
+services/sim-svc/.venv/
+playwright-report/
+test-results/
+out/

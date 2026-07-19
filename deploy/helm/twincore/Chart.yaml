@@ -1,0 +1,6 @@
+apiVersion: v2
+name: twincore
+description: IA TwinCore platform — scale profile (HA topology per §14; demo runs single-host compose)
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

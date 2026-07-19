@@ -1,0 +1,35 @@
+{
+  "pack_id": "port",
+  "version": "1.0.0",
+  "display_name": "Port Accelerator Pack",
+  "description": "Sea-port vertical template: ontology, scenes, dashboards, scenarios, fictional Sagarpur sample data.",
+  "contents": {
+    "ontology": "packages/shared/src/tdl/ontology.ts#PORT_PACK",
+    "scenes": [
+      "scene-port-overview",
+      "scene-berth4"
+    ],
+    "dashboards": [
+      "dash-port-overview",
+      "dash-berth-ops",
+      "dash-gate-corridor",
+      "dash-environment",
+      "dash-platform-health"
+    ],
+    "scenario_types": [
+      "port.berth_allocation",
+      "port.quay_crane_allocation",
+      "port.yard_gate_flow",
+      "port.corridor_decongestion",
+      "port.monsoon_disruption",
+      "port.asset_lifecycle"
+    ],
+    "seed": "packages/shared/src/seed/world.ts (deterministic, fictional)"
+  },
+  "honesty": "All sample data fictional (Sagarpur Port). Sample data defaults OFF for client workspaces (FR-LIC-005).",
+  "d1_tags": [
+    "D1-1",
+    "D1-2",
+    "D1-5"
+  ]
+}

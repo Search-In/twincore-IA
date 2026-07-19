@@ -1,0 +1,22 @@
+# Scale-profile values (§15.4). Each §4.2 service becomes a Deployment; stores are
+# operator-managed (CloudNativePG + Timescale, Strimzi Kafka, MinIO operator).
+image:
+  repository: registry.local/twincore/platform
+  tag: "1.0.0"
+replicaCount:
+  gateway: 2
+  registry: 2
+  ingest: 3
+  streamWorkers: 3
+  vizWeb: 2
+  rules: 2
+  audit: 2
+resources:
+  default: { requests: { cpu: 250m, memory: 512Mi }, limits: { cpu: "1", memory: 1Gi } }
+postgres:
+  mode: streaming-replica   # primary + DR replica (RPO <= 15 min, §14)
+kafka:
+  replicas: 3
+minio:
+  siteReplication: true
+ingressHost: twincore.example.internal

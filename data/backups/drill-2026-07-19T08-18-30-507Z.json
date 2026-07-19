@@ -1,0 +1,35 @@
+{
+  "drill_id": "drill-2026-07-19T08-18-30-507Z",
+  "backup_file": "backup-2026-07-19T08-18-29-475Z.json",
+  "started": "2026-07-19T08:18:30.508Z",
+  "finished": "2026-07-19T08:18:32.319Z",
+  "steps": [
+    {
+      "name": "Snapshot parses & counts match manifest",
+      "ok": true,
+      "detail": "entities 178/178, relationships 433/433 (backup-2026-07-19T08-18-29-475Z.json)"
+    },
+    {
+      "name": "Entity spot-check against live registry",
+      "ok": true,
+      "detail": "twn-aton-4p → 'Buoy C4 (port)' present in restored set and live registry"
+    },
+    {
+      "name": "Relationship referential integrity (sample)",
+      "ok": true,
+      "detail": "26 sampled edges resolve both endpoints (entities + vessel calls)"
+    },
+    {
+      "name": "Layer payloads parse as GeoJSON FeatureCollections",
+      "ok": true,
+      "detail": "13 layer payloads valid"
+    },
+    {
+      "name": "Scenes valid & audit chain verifies",
+      "ok": true,
+      "detail": "2 scenes structurally valid; audit chain ok=true over 14 records"
+    }
+  ],
+  "result": "PASS",
+  "signed": "sha256:e454e297b9212e8adeea0818a5674b5841396f9f9c10b8c59dd27831e3bc43ab"
+}

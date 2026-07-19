@@ -1,0 +1,102 @@
+/* TwinCore brand layer over Cloudscape (white-label tokens applied at runtime). */
+
+:root {
+  --twc-accent: #0972d3;
+  --twc-banner-h: 34px;
+  --twc-scrubber-h: 46px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+/* Persistent DATA_MODE banner: sits between top nav and app layout. */
+.twc-datamode-banner {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  min-height: var(--twc-banner-h);
+  padding: 2px 16px;
+  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+  background: rgba(128, 128, 128, 0.07);
+  backdrop-filter: blur(2px);
+}
+
+.twc-datamode-chip {
+  cursor: pointer;
+  outline-offset: 2px;
+}
+
+/* Global time scrubber bar (bottom, always visible — single clock doctrine). */
+.twc-scrubber {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: var(--twc-scrubber-h);
+  padding: 4px 16px;
+  border-top: 1px solid rgba(128, 128, 128, 0.3);
+  background: var(--twc-scrubber-bg, rgba(22, 25, 31, 0.97));
+}
+
+[data-twc-mode='light'] .twc-scrubber {
+  --twc-scrubber-bg: rgba(255, 255, 255, 0.97);
+}
+
+.twc-scrubber-time {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.twc-content {
+  padding-bottom: calc(var(--twc-scrubber-h) + 8px);
+}
+
+/* Full-bleed surfaces (map/3D) fill the content area under the chrome. */
+.twc-canvas-page {
+  position: relative;
+  height: calc(100vh - 56px - var(--twc-banner-h) - var(--twc-scrubber-h) - 2px);
+  min-height: 420px;
+  overflow: hidden;
+}
+
+.twc-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.twc-wordmark-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--twc-accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Monospace tails (SIEM, syslog, API examples) */
+.twc-mono {
+  font-family: Monaco, Menlo, Consolas, 'Courier New', monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-all;
+}

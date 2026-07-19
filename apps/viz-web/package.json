@@ -1,0 +1,32 @@
+{
+  "name": "@twincore/viz-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@twincore/shared": "*",
+    "@cloudscape-design/board-components": "^3.0.94",
+    "@cloudscape-design/collection-hooks": "^1.0.66",
+    "@cloudscape-design/components": "^3.0.900",
+    "@cloudscape-design/design-tokens": "^3.0.52",
+    "@cloudscape-design/global-styles": "^1.0.38",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "three": "^0.171.0",
+    "uplot": "^1.6.31",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.171.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  }
+}

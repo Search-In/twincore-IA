@@ -1,0 +1,132 @@
+# IA TwinCore — demo profile topology (§4.3). Profiles: core, viz, sim, obs.
+# Zones & conduits (§13.4) realized as separate networks with explicit bridges.
+# demo-lite (no Docker) remains the zero-dependency path; this file is the full
+# single-host stack matching the §4.2 service inventory.
+
+name: twincore
+
+networks:
+  ot-zone:        # OT: brokers + device simulators only
+  dmz-conduit:    # DMZ: broker bridge / one-way flow
+  platform-zone:  # IT/platform: services + stores
+  user-zone:      # user-facing: gateway, console, portal
+
+volumes:
+  pg-data:
+  minio-data:
+  kafka-data:
+  grafana-data:
+
+services:
+  # ---------- stores ----------
+  timescale:
+    image: timescale/timescaledb-ha:pg16-ts2.17   # PostgreSQL 16 + TimescaleDB + PostGIS
+    profiles: [core]
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-twincore-demo-only}
+      POSTGRES_DB: twincore
+    volumes: [pg-data:/home/postgres/pgdata]
+    networks: [platform-zone]
+    healthcheck: { test: ['CMD-SHELL', 'pg_isready -U postgres'], interval: 10s, retries: 12 }
+
+  minio:
+    image: minio/minio:RELEASE.2024-11-07T00-52-20Z
+    profiles: [core]
+    command: server /data --console-address ':9001'
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-twincore}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-twincore-demo-only}
+    volumes: [minio-data:/data]
+    networks: [platform-zone]
+    ports: ['9001:9001']
+
+  redis:
+    image: redis:7-alpine
+    profiles: [core]
+    networks: [platform-zone]
+
+  kafka:
+    image: redpanda/redpanda:v24.2.7   # Kafka-protocol bus (Redpanda acceptable in demo profile, §4.2)
+    profiles: [core]
+    command: redpanda start --smp 1 --memory 1G --overprovisioned --kafka-addr PLAINTEXT://0.0.0.0:9092 --advertise-kafka-addr PLAINTEXT://kafka:9092
+    volumes: [kafka-data:/var/lib/redpanda/data]
+    networks: [dmz-conduit, platform-zone]
+
+  # ---------- OT edge ----------
+  mqtt:
+    image: eclipse-mosquitto:2
+    profiles: [core]
+    volumes: ['./deploy/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro']
+    networks: [ot-zone, dmz-conduit]   # OT→DMZ is the only path out (conduit table §13.4)
+    ports: ['8883:8883']
+
+  simulators:
+    build: { context: ., dockerfile: deploy/docker/simulators.Dockerfile }
+    profiles: [sim]
+    environment: { TWINCORE_SEED: '${TWINCORE_SEED:-sagarpur-2026}', MQTT_HOST: mqtt }
+    networks: [ot-zone]
+    depends_on: [mqtt]
+
+  # ---------- identity & gateway ----------
+  identity:
+    image: quay.io/keycloak/keycloak:26.0
+    profiles: [core]
+    command: start-dev --import-realm
+    environment:
+      KEYCLOAK_ADMIN: ${KEYCLOAK_ADMIN:-admin}
+      KEYCLOAK_ADMIN_PASSWORD: ${KEYCLOAK_ADMIN_PASSWORD:-twincore-demo-only}
+    volumes: ['./identity/twincore-realm.json:/opt/keycloak/data/import/twincore-realm.json:ro']
+    networks: [user-zone, platform-zone]
+    ports: ['8080:8080']
+
+  gateway:
+    image: kong:3.8
+    profiles: [core]
+    environment:
+      KONG_DATABASE: 'off'
+      KONG_DECLARATIVE_CONFIG: /kong/kong.yml
+      KONG_PROXY_ACCESS_LOG: /dev/stdout
+      KONG_ADMIN_LISTEN: 0.0.0.0:8001
+    volumes: ['./gateway/kong/kong.yml:/kong/kong.yml:ro']
+    networks: [user-zone, platform-zone]
+    ports: ['8000:8000', '8001:8001']
+    depends_on: [platform]
+
+  # ---------- platform services ----------
+  # demo profile: the modular-monolith host (ADR-0002); scale profile splits per
+  # §4.2 into registry-svc / ingest-svc / … pods (see deploy/helm).
+  platform:
+    build: { context: ., dockerfile: deploy/docker/platform.Dockerfile }
+    profiles: [core]
+    environment:
+      TWINCORE_PORT: '4400'
+      TWINCORE_SEED: '${TWINCORE_SEED:-sagarpur-2026}'
+    networks: [platform-zone, dmz-conduit, user-zone]
+    ports: ['4400:4400']
+    healthcheck: { test: ['CMD-SHELL', 'wget -qO- http://localhost:4400/healthz || exit 1'], interval: 10s, retries: 10 }
+
+  sim-svc:
+    build: { context: ./services/sim-svc, dockerfile: ../../deploy/docker/sim-svc.Dockerfile }
+    profiles: [sim]
+    networks: [platform-zone]
+    ports: ['8001:8001']
+
+  # ---------- observability ----------
+  grafana:
+    image: grafana/grafana-oss:11.3.0
+    profiles: [obs]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-twincore-demo-only}
+      GF_SERVER_ROOT_URL: http://localhost:3000
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./deploy/grafana/provisioning:/etc/grafana/provisioning:ro
+    networks: [platform-zone, user-zone]
+    ports: ['3000:3000']
+
+  prometheus:
+    image: prom/prometheus:v2.55.0
+    profiles: [obs]
+    volumes: ['./deploy/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro']
+    networks: [platform-zone]
+    ports: ['9090:9090']

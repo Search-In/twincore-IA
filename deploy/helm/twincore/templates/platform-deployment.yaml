@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "twincore.fullname" . }}-registry
+  labels: { app.kubernetes.io/part-of: twincore, app.kubernetes.io/component: registry-svc }
+spec:
+  replicas: {{ .Values.replicaCount.registry }}
+  selector: { matchLabels: { app: twincore-registry } }
+  template:
+    metadata: { labels: { app: twincore-registry } }
+    spec:
+      containers:
+        - name: registry-svc
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          ports: [{ containerPort: 4400 }]
+          livenessProbe: { httpGet: { path: /healthz, port: 4400 } }
+          readinessProbe: { httpGet: { path: /readyz, port: 4400 } }
+          resources: {{- toYaml .Values.resources.default | nindent 12 }}

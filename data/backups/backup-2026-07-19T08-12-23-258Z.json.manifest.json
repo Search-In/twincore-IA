@@ -1,0 +1,18 @@
+{
+  "file": "backup-2026-07-19T08-12-23-258Z.json",
+  "created_at": "2026-07-19T08:12:23.258Z",
+  "sha256": "61c516ad32ae40ce88ed70d4b61dc53bd65c48fe995d0e8a3c8b08f2e3d80421",
+  "size_bytes": 344869,
+  "counts": {
+    "entities": 178,
+    "relationships": 433,
+    "vessel_calls": 351,
+    "layers": 16,
+    "scenes": 2,
+    "dashboards": 5,
+    "rules": 6,
+    "assumptions": 10,
+    "audit_records": 6
+  },
+  "target": "MinIO bucket twincore-backups in compose profile; data/backups on disk in demo-lite"
+}

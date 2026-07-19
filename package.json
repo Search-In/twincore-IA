@@ -1,0 +1,38 @@
+{
+  "name": "twincore",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IA TwinCore — horizontal digital twin platform (Template Edition + Port Accelerator Pack)",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "services/registry-svc",
+    "services/ingest-svc",
+    "services/dms-svc",
+    "services/rules-svc",
+    "services/orchestrator-svc",
+    "services/audit-svc",
+    "services/admin-svc",
+    "services/demo-host",
+    "apps/viz-web",
+    "tools/twinctl"
+  ],
+  "scripts": {
+    "demo:server": "tsx services/demo-host/src/main.ts",
+    "demo:web": "npm run dev --workspace apps/viz-web",
+    "build:web": "npm run build --workspace apps/viz-web",
+    "typecheck": "tsc -p apps/viz-web/tsconfig.json --noEmit",
+    "lint": "eslint . --ext .ts,.tsx --max-warnings 0",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "playwright-core": "^1.61.1",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^3.0.0"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

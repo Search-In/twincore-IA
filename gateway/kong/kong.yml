@@ -1,0 +1,43 @@
+# Kong OSS declarative config (FR-API-001) — compose/scale profile gateway.
+# demo-lite serves the same /api/v1 surface directly from the platform host;
+# routes, plugins and consumers below mirror that surface 1:1.
+_format_version: '3.0'
+
+services:
+  - name: platform-api
+    url: http://platform:4400
+    routes:
+      - name: api-v1
+        paths: [/api/v1]
+        strip_path: false
+      - name: ngsi-ld
+        paths: [/ngsi-ld]
+        strip_path: false
+    plugins:
+      - name: rate-limiting
+        config: { minute: 300, policy: local, hide_client_headers: false }
+      - name: request-size-limiting
+        config: { allowed_payload_size: 16 }
+      - name: correlation-id
+        config: { header_name: x-request-id, generator: uuid }
+      # OIDC offload (Keycloak) — enabled in deployments with the openid-connect plugin;
+      # demo profile authenticates at the platform host (x-api-key / demo identity).
+
+  - name: console
+    url: http://platform:4400
+    routes:
+      - name: console-spa
+        paths: [/]
+        strip_path: false
+
+  - name: grafana-embed
+    url: http://grafana:3000
+    routes:
+      - name: grafana
+        paths: [/grafana]
+        strip_path: true
+
+consumers:
+  - username: evaluation-key
+    keyauth_credentials:
+      - key: twc_demo.evaluation-2026
