@@ -21,12 +21,14 @@
     "demo:server": "tsx services/demo-host/src/main.ts",
     "demo:web": "npm run dev --workspace apps/viz-web",
     "build:web": "npm run build --workspace apps/viz-web",
+    "build:vercel-func": "node tools/build-vercel-func.mjs",
     "typecheck": "tsc -p apps/viz-web/tsconfig.json --noEmit",
     "lint": "eslint . --ext .ts,.tsx --max-warnings 0",
     "test": "vitest run"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
+    "esbuild": "^0.28.1",
     "playwright-core": "^1.61.1",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",

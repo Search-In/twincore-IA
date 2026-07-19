@@ -21,7 +21,8 @@ import { verifyChain } from '@twincore/audit-svc';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = join(__dirname, '../../..');
-const BACKUP_DIR = join(REPO_ROOT, 'data/backups');
+// Serverless hosts (read-only bundle FS) point this at their writable tmp dir.
+const BACKUP_DIR = process.env.TWINCORE_BACKUP_DIR ?? join(REPO_ROOT, 'data/backups');
 
 // ---------------------------------------------------------------- SBOM (FR-LIC-004)
 // Honest static component list; versions resolved from the actual package.json

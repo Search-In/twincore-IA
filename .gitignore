@@ -15,3 +15,5 @@ services/sim-svc/.venv/
 playwright-report/
 test-results/
 out/
+api/_bundle/
+.vercel/

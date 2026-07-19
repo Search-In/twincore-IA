@@ -27,6 +27,7 @@ const MODE_TEXT: Record<DataMode, string> = {
 export function DataModeBanner(): JSX.Element {
   const dataMode = useLive((s) => s.dataMode);
   const connected = useLive((s) => s.connected);
+  const transport = useLive((s) => s.transport);
   const clock = useLive((s) => s.clock);
 
   const overall = dataMode?.overall ?? 'SIMULATED';
@@ -69,7 +70,11 @@ export function DataModeBanner(): JSX.Element {
         {clock?.mode !== 'LIVE' && clock ? (
           <Badge color="grey">{clock.mode === 'REPLAY' ? `REPLAY ×${clock.speed}` : `SIM RUN ${clock.run_id ?? ''}`}</Badge>
         ) : null}
-        {!connected ? <StatusIndicator type="warning">reconnecting to live channel…</StatusIndicator> : null}
+        {!connected ? (
+          <StatusIndicator type="warning">reconnecting to live channel…</StatusIndicator>
+        ) : transport === 'poll' ? (
+          <StatusIndicator type="info">live channel: HTTP polling</StatusIndicator>
+        ) : null}
       </SpaceBetween>
     </div>
   );

@@ -21,6 +21,15 @@ make demo-check  # green/red readiness table
 
 Full instructions, golden-path script, and troubleshooting: **`docs/RUNBOOK.md`**.
 
+### Deploy a shareable demo (Vercel)
+
+```bash
+npx vercel   # static SPA + one serverless function running the full platform
+```
+
+Zero-config via the committed `vercel.json`. Serverless deltas (no WS → HTTP
+polling with in-banner disclosure, per-instance ephemeral state): **`docs/DEPLOY_VERCEL.md`**.
+
 ## What's inside
 
 | Area | Where | Spec |
@@ -35,7 +44,7 @@ Full instructions, golden-path script, and troubleshooting: **`docs/RUNBOOK.md`*
 | Shield: RBAC, DPDP, zones & conduits, hash-chained audit, SIEM | `services/audit-svc` | §13 |
 | Ops: health, DC-DR/BCP drill, storage tiers, benchmarks | `services/admin-svc` | §14, §19 |
 | Multi-tenancy, white-label, entitlements, template gallery, SBOM | `services/admin-svc` | §16–17 |
-| Runtime profiles: demo-lite (single process) / compose (full stack) / helm (scale) | `Makefile`, `docker-compose.yml`, `deploy/helm` | §2, ADR-0002 |
+| Runtime profiles: demo-lite (single process) / compose (full stack) / helm (scale) / vercel (serverless demo) | `Makefile`, `docker-compose.yml`, `deploy/helm`, `vercel.json` | §2, ADR-0002 |
 
 ## Documentation
 
